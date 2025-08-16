@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 Page Not Found</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .container {
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .error-code {
+            font-size: 12rem;
+            font-weight: 700;
+            color: #2d3748;
+            line-height: 1;
+            margin-bottom: -1rem;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .error-message {
+            font-size: 2rem;
+            color: #4a5568;
+            margin-bottom: 2rem;
+        }
+        
+        .error-description {
+            color: #718096;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+            line-height: 1.6;
+        }
+        
+        .btn-home {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: #4f46e5;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(79, 70, 229, 0.1);
+        }
+        
+        .btn-home:hover {
+            background: #4338ca;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px rgba(79, 70, 229, 0.1);
+        }
+        
+        .astronaut {
+            position: absolute;
+            width: 200px;
+            animation: floating 15s ease-in-out infinite;
+        }
+        
+        .astronaut:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            opacity: 0.7;
+            animation-delay: 0s;
+        }
+        
+        .astronaut:nth-child(2) {
+            bottom: 10%;
+            right: 10%;
+            opacity: 0.5;
+            animation-delay: 2s;
+            transform: rotate(45deg);
+        }
+        
+        @keyframes floating {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(50px, 50px) rotate(5deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .error-code {
+                font-size: 8rem;
+            }
+            
+            .error-message {
+                font-size: 1.5rem;
+            }
+            
+            .astronaut {
+                width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles-js"></div>
+    
+    <div class="container">
+        <h1 class="error-code">404</h1>
+        <h2 class="error-message">Oops! Page Not Found</h2>
+        <p class="error-description">The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.</p>
+        <a href="/" class="btn-home">Back to Home</a>
+    </div>
+    
+    <img class="astronaut" src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e5931384-de73-4290-af54-ea7c46cdc04b.png" alt="Cartoon astronaut floating in space holding a 404 sign" />
+    <img class="astronaut" src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d91164a1-5988-4619-913c-b0241d6268c0.png" alt="Cartoon astronaut looking confused floating in space" />
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Create confetti effect when button is clicked
+            const btnHome = document.querySelector('.btn-home');
+            
+            btnHome.addEventListener('click', function(e) {
+                if (!window.confetti) return;
+                
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 }
+                });
+            });
+            
+            // Simple particles effect
+            const particles = document.getElementById('particles-js');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = Math.random() * 5 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.backgroundColor = 'rgba(79, 70, 229, ' + Math.random() * 0.5 + ')';
+                particle.style.borderRadius = '50%';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                
+                // Animation
+                const duration = Math.random() * 15 + 5;
+                particle.style.animation = `float ${duration}s ease-in-out infinite`;
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                
+                particles.appendChild(particle);
+            }
+        });
+    </script>
+</body>
+</html>
+

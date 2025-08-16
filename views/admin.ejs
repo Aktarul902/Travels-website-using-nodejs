@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Agency Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .active-menu {
+            background-color: #000;
+            color: #1e40af;
+            border-left: 4px solid #1e40af;
+        }
+        .active-menu:hover {
+            background-color: #e2e8f0 !important;
+        }
+        #passengerList, #createPackage, #adminList {
+            display: none;
+        }
+        .active-section {
+            display: block !important;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="w-64 bg-blue-800 text-white shadow-lg">
+            <div class="p-4 flex items-center justify-center border-b border-blue-700">
+                <!-- <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4957d997-af9e-4fc1-bfc3-29fac6ed78d4.png" alt="Travel agency logo with airplane and globe icon in white" class="w-10 h-10 rounded-full mr-3"> -->
+                <h1 class="font-size-[0.9rem] font-bold">Administrators</h1>
+            </div>
+            
+          
+            
+            <nav class="mt-6">
+                <div class="px-2">
+                    <div onclick="showSection('passengerList')" class="menu-item flex items-center px-4 py-3 text-blue-100 hover:bg-blue-700 rounded cursor-pointer transition-all mb-1 active-menu">
+                        <i class="fas fa-users mr-3"></i>
+                        <span>Passenger List</span>
+                    </div>
+                    <div onclick="showSection('createPackage')" class="menu-item flex items-center px-4 py-3 text-blue-100 hover:bg-blue-700 rounded cursor-pointer transition-all mb-1">
+                        <i class="fas fa-suitcase-rolling mr-3"></i>
+                        <span>Create Package</span>
+                    </div>
+                    <div onclick="showSection('adminList')" class="menu-item flex items-center px-4 py-3 text-blue-100 hover:bg-blue-700 rounded cursor-pointer transition-all mb-1">
+                        <i class="fas fa-user-shield mr-3"></i>
+                        <span>Admin List</span>
+                    </div>
+                </div>
+            </nav>
+            <form action="/adminlogout" method="post">
+            <div class="absolute bottom-0 w-64 p-4 border-t border-blue-700">
+                <div class="flex items-center px-4 py-3 text-blue-100 hover:bg-blue-700 rounded cursor-pointer transition-all">
+                    <i class="fas fa-sign-out-alt mr-3"></i>
+                    <button type="submit">Logout</button>
+                </div>
+            </div>
+            </form>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="flex-1 overflow-y-auto">
+            <!-- Header -->
+           <div class="flex-1 overflow-y-auto">
+            <!-- Header -->
+            <header class="bg-white shadow-sm p-4 flex justify-between items-center">
+                <h2 class="text-xl font-semibold text-gray-800" id="sectionTitle">Passenger List</h2>
+                <div class="flex items-center">
+                    <div class="relative mr-4">
+                     <form action="/deletepass" method="post">
+                            <input type="text" placeholder="Search admins..." class="pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" name="Name">
+          
+                          
+                            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                     
+          
+                        
+                    </div>
+                    <button type="submit" class=" bg-red-400 hover:bg-red-600 rounded-md px-2 py-2 text-sm cursor-pointer">Delete Passenger</button>
+                    </form>
+                </div>
+            </header>
+            
+            
+            <!-- Passenger List Section -->
+            <section id="passengerList" class="active-section p-6">
+                <div class="bg-white rounded-lg shadow overflow-hidden">
+                    <div class="flex justify-between items-center p-4 border-b">
+                        <h3 class="text-lg font-medium">All Passengers</h3>
+                        
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Passenger ID</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Phone</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Bookings</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                                </tr>
+                            </thead>
+                             <% data.forEach(function(data) { %>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                               <form action="/completedata" method="post">
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><%= data._id %></td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <input type="text" value=<%= data.Name %> name="Name" id="" class="hidden">  
+                                            <span><%= data.Name %></span>
+                                        </div>
+                                    </td>
+                                  
+                                       <input type="text" value=<%= data.Email %> name="Email" id="" class="hidden"> 
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= data.Email %></td>
+                                  <input type="text" value=<%= data.Phonenumber %> name="Phonenumber" id="" class="hidden"> 
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= data.Phonenumber %></td>
+                                   <input type="text" value=<%= data.Package %> name="Package" id="" class="hidden"> 
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= data.Package %></td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Active</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        
+                                        <button type="submit" class="text-red-600 hover:text-red-900 mr-3"><i class="fa fa-times"></i></button>
+                                      <button type="submit" class="text-green-600 hover:text-greem-900"><i class="fa fa-check-circle"></i></button>
+                                    </td>
+                                    </td>
+                                </tr>
+                            </form>
+                                  <% }); %>
+                               
+                        </tbody>
+                        </table>
+                    </div>
+                    
+                    
+                </div>
+            </section>
+            
+            <!-- Create Package Section -->
+            <section id="createPackage" class="p-6">
+                <div class="bg-white rounded-lg shadow overflow-hidden">
+                    <div class="p-4 border-b">
+                        <h3 class="text-lg font-medium">Create New Travel Package</h3>
+                        <p class="text-sm text-gray-600">Fill in the details below to create a new travel package for your customers</p>
+                    </div>
+                    
+                    <form class="p-6 " action="/admin/createpackage" method="post">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Price</label>
+                                <input name="Price" type="text" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="E.g., European Dream Vacation">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Package Name</label>
+                                <input name="Category" type="text" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="E.g., Paris, France">
+                            </div>
+                        </div>
+                        
+                        <div class="px-4 py-3 bg-gray-50 text-right sm:px-6">
+                            <button type="submit" class="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">Create Package</button>
+
+                        </div>
+                    </form>
+                    <form class="p-6 " action="/admin/updatepackage" method="post">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Price</label>
+                                <input name="Price" type="text" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="E.g., European Dream Vacation">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Package Name</label>
+                                <input name="Category" type="text" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="E.g., Paris, France">
+                            </div>
+                        </div>
+                        
+                        <div class="px-4 py-3 bg-gray-50 text-right sm:px-6">
+                            <button type="submit" class="bg-gray-600 text-white px-6 py-2 rounded-lg hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">Update Package</button>
+                            
+                        </div>
+                    </form>
+                    <form class="p-6 " action="/admin/deletepackage" method="post">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Price</label>
+                                <input name="Price" type="text" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="E.g., European Dream Vacation">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Package Name</label>
+                                <input name="Category" type="text" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="E.g., Paris, France">
+                            </div>
+                        </div>
+                        
+                        <div class="px-4 py-3 bg-gray-50 text-right sm:px-6">
+                            <button type="submit" class="bg-red-600 text-white px-6 py-2 rounded-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">Delete Package</button>
+
+                        </div>
+                    </form>
+              
+                </div>
+            </section>
+
+            <!-- Admin List Section -->
+            <section id="adminList" class="p-6">
+                <div class="bg-white rounded-lg shadow overflow-hidden">
+                    <div class="flex justify-between items-center p-4 border-b">
+                        <h3 class="text-lg font-medium">All Administrators</h3>
+                        <div class="relative">
+                            <!-- <input type="text" placeholder="Search admins..." class="pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i> -->
+                            
+                            <button class="pl-[1.5rem] pr-[1.5rem] py-2 border bg-blue-600 rounded-lg focus:outline-none hover:ring-2 hover:ring-blue-400 hover:bg-blue-400"><a href="/admin/addadmin"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAsTAAALEwEAmpwYAAAEA0lEQVR4nO2Yb0gbZxzHT4eWMXAv9kIQu4KbyWX4ZstqRTbx+V1yp3RLpP4tbLAiCnszNtiLDVrcxtbWub0YG6vFzjtRJxVLB5P+sUa3nK1G6cuuDudWHWwMjVCtF7HqbzwRu3gzl7vkepcXfuGLx+Uhfj73PHf3EIbZz372Y1pKSkqeJIQcB4ABALhLCHkAALhTjuPKmXRNeXl5NSFkLhZYXULIKJOOAYBPtMBVEr8SQloBIJdJhxBCPtQLr+oyIeSYrfAAUAwAD5MUoLOxAQBe2wQIISPJwsdIzLnd7izL4TmOe1Ev5ImGMpROH8Y/fiyK/t1jTK3lAoSQj/RA3xssQpxkd7Wv7WX1+E47BEa1rrQaWl3VTEzZITCf6Eonat9/M3HPcgEAUOg/NwqtLmzfyKt2CKBZAgCA+wJGsjTCHn23sTRilsD7TaVKeNhRyViV8DD758KwC78+eWQXzLmmfGxvzo8Lu9fn35wqxsWACxcDznlLBcKB/wNSuPbmg3EF4n0eDrBWCzgqqcTmBLuV6hLCELtJ4cM3HBWM1cEQO52ywCT7i+XgjwQmnR0mzEC7jQIuT8oCEw6wTWBbgh1J/uo7f7IVflugsABD7IJxAWcYb7/wPJMOwZCrDCedS4bgJ1yvMukUHHcVro8dSgi/fvMQps2VVyc8mIXLQ0/j2s95uDH+HG5NOKKlx/Tc8vUcpGN2xtf212ZzXXw9J/LfcxI/DaLwgJYe03MeSaijYxirQuH0lI7lRL4aJGGWkwTUrMj/5ukUrPn1Qg/8wmA2BfsiIbikFhHaWlpaMk2HrpJX3fmnbkw91di33tNduZZI4J0uYcMwvLRTvtU0cF9w9Yhfjoz55QjmnxzCjPoOfPa97oda8Fcu5cWFUyfeOBD5qpTAK67gAZ+snPcHlS0KT/vKxTnMaOiIStR/eWZP+H8GDyD/XZUJAsLvSd/Yr4+v5PrkyM0d8NgWnh2LCtC6PpDwW6kO71w+GC09fun0x5rLQx2tsSBWGP8dqSp0/xl/UJneCz7aYASdbeOY2XDhkUhsi840micgCT3G6BEzfLJyLS58TMkPf2HBZ0HMebsfs96QoqXHZReOawIniupmnjbE7w8qb+qB16qna/f6Nxpu9yN1RTd8bT8+4ZOV2XQSAJG/r1vAJ0c8qcLTentPmCcgCXf1Lx9Z+coMgYqBT027iTmR79Y/A8HILTMEjl4dNvEp5K0xMAORv80Q8AVX0Nv7VuovMkmYNfQi88vKmhkCtK9dHU19BroEP2Nn6K5Sc31LWmtfOMvYHbolBon/3LgA3/pYttPJhu4qOVGY0XHVZ2xfNvHiPu/Oohszurehz3b6hqWlx9vnvDV0jNaX/Au1lyDAJvlAvwAAAABJRU5ErkJggg==" alt="add-user-male-skin-type-7"></a></button>
+                        </div>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Role</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Phone</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Password</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <% Data.forEach(function(data) { %>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900"><%= data.Role   %></td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            
+                                            <span><%= data.Name   %></span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= data.Email   %></td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= data.Phonenumber   %></td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= data.Password   %>
+                                        <!-- <button class="text-yellow-600 hover:text-yellow-900 mr-3"><i class="fas fa-edit"></i></button>
+                                        <button class="text-red-600 hover:text-red-900"><i class="fas fa-trash"></i></button> -->
+                                    </td>
+                                </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.remove('active-section');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active-section');
+            
+            // Update title
+            const titles = {
+                'passengerList': 'Passenger List',
+                'createPackage': 'Create Package',
+                'adminList': 'Admin List'
+            };
+            document.getElementById('sectionTitle').textContent = titles[sectionId];
+            
+            // Update active menu
+            document.querySelectorAll('.menu-item').forEach(item => {
+                item.classList.remove('active-menu');
+            });
+            event.currentTarget.classList.add('active-menu');
+        }
+
+        // Image upload preview
+        document.querySelector('input[type="file"]').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.querySelector('#createPackage img').src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>
+

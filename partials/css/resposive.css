@@ -1,0 +1,12 @@
+@media (max-width: 767px) {
+  /* Styles for viewports narrower than 768px */
+        #autotyper{
+            font-size:1rem;
+        }
+        .small{
+            margin-top: -9rem;
+            margin-right: 7rem;
+            width: 9rem;
+            
+        }
+}
